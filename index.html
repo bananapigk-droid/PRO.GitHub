@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แจ็คพอต & รีวิวผู้เล่น</title>
+  <!-- Google Font for Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#2b0f07; /* deep brown */
+      --bg2:#7a2a0e; /* warm orange */
+      --panel:#2a0a0a; /* dark burgundy */
+      --accent:#ff3b2f; /* neon red */
+      --accent-soft:#ff6b5f;
+      --text:#ffe9e5; /* warm white */
+      --muted:#ffb4a8;
+      --star:#ffd400;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Noto Sans Thai", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 70% 10%, rgba(255,120,80,.28), rgba(0,0,0,0) 60%),
+        radial-gradient(900px 600px at 20% 90%, rgba(255,80,40,.25), rgba(0,0,0,0) 60%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 16px 80px;
+    }
+    .wrap{width:100%;max-width:960px}
+
+    /* Neon framed card */
+    .neon-card{
+      background:rgba(20,0,0,.55);
+      border-radius:20px;
+      border:1px solid rgba(255,80,60,.35);
+      box-shadow:
+        0 0 0 2px rgba(255,80,60,.15) inset,
+        0 8px 40px rgba(255,60,40,.2),
+        0 0 50px rgba(255,60,40,.25);
+      backdrop-filter:saturate(120%) blur(6px);
+    }
+    .header{
+      padding:28px 28px 22px;
+      margin:0 0 28px;
+      position:relative;
+    }
+    .header .title{
+      display:flex;gap:10px;align-items:center;
+      font-weight:700;font-size:24px;color:#ffb9b1;
+      text-shadow:0 0 10px rgba(255,90,70,.6);
+    }
+    .header .amount{
+      margin-top:10px;
+      font-size:44px; font-weight:800;
+      color:#fff4ef;
+      letter-spacing:1px;
+      text-shadow:0 0 10px rgba(255,120,100,.6), 0 0 30px rgba(255,70,50,.35);
+    }
+    .header .sub{margin-top:6px;color:var(--muted);font-size:14px}
+
+    .reviews{padding:0}
+    .reviews h2{
+      display:flex;align-items:center;gap:10px;
+      font-size:22px;font-weight:800;color:#ffd6cf;
+      margin:0 0 14px 0; padding:0 14px;
+      text-shadow:0 0 10px rgba(255,120,100,.5);
+    }
+    .star{color:var(--star);filter:drop-shadow(0 0 6px rgba(255,200,0,.6))}
+
+    .panel{background:rgba(20,0,0,.55);border-radius:18px;margin:12px 0;padding:16px;border:1px solid rgba(255,90,60,.25)}
+
+    .item{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,150,130,.6);box-shadow:0 0 12px rgba(255,90,60,.35)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    .meta{display:flex;align-items:center;gap:10px}
+    .name{font-weight:700;color:#ffb9b1}
+    .stars{color:var(--star); text-shadow:0 0 8px rgba(255,200,0,.45)}
+    .text{margin-top:2px;color:#ffe9e5;opacity:.95}
+
+    /* footer badge (optional) */
+    .badge{
+      position:fixed; left:50%; bottom:16px; transform:translateX(-50%);
+      background:rgba(20,0,0,.75); border:1px solid rgba(255,100,80,.25);
+      color:#ffd6cf; border-radius:999px; padding:10px 16px; font-size:14px;
+      box-shadow:0 8px 24px rgba(0,0,0,.25), 0 0 20px rgba(255,70,50,.25);
+    }
+
+    @media (max-width:520px){
+      .header .amount{font-size:36px}
+      .item{grid-template-columns:48px 1fr}
+      .avatar{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Jackpot header -->
+    <section class="neon-card header" aria-labelledby="jackpot-title">
+      <div class="title" id="jackpot-title">
+        <span style="font-size:22px">🎰</span>
+        <span>แจ็คพอตที่จ่ายไปแล้ว</span>
+      </div>
+      <div class="amount" aria-live="polite">433,009,307 บาท</div>
+      <div class="sub">อัปเดตล่าสุด: <span id="last-time">03:32:55</span></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="neon-card reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title"><span class="star">★</span> คอมเม้นรีวิวผู้เล่น <span class="star">★</span></h2>
+
+      <div class="panel">
+        <div class="item">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="ฟ่าง" /></div>
+          <div>
+            <div class="meta"><span class="name">ฟ่าง</span><span class="stars">★★★★★</span></div>
+            <div class="text">ถอนง่าย ประทับใจมาก บริการดี</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="item">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&auto=format&fit=crop" alt="จะจ๋า" /></div>
+          <div>
+            <div class="meta"><span class="name">จะจ๋า</span><span class="stars">★★★★★</span></div>
+            <div class="text">ทุนไม่เยอะ ก็แตกหลักพันได้</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="item">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=200&auto=format&fit=crop" alt="อั๊ฮาย" /></div>
+          <div>
+            <div class="meta"><span class="name">อั๊ฮาย</span><span class="stars">★★★★★</span></div>
+            <div class="text">เล่นง่ายๆ ตอนกลางคืน ตื่นมาดูเงินเข้าเลย!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px">
+        <div class="item">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="น้ำหวาน" /></div>
+          <div>
+            <div class="meta"><span class="name">น้ำหวาน</span><span class="stars">★★★★★</span></div>
+            <div class="text">ฟรีเครดิตจ้า ปั่นเป็นเสียววอกลับ!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional: a floating badge like the screenshot -->
+    <div class="badge">🧱 Create free website</div>
+  </main>
+
+  <script>
+    // Tiny script to mimic a ticking "อัปเดตล่าสุด" time (not required)
+    const t = document.getElementById('last-time');
+    function pad(n){return String(n).padStart(2,'0')}
+    function tick(){
+      const d = new Date();
+      t.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
